@@ -23,9 +23,7 @@ taxonomies.post_tag = "post_tags"
   favicon = "/favicon.png"
   description = "我在这里记录生活、分享见闻……"
   author = "DZW"
-  math = true              # 公式支持
   imageZoom = true         # 图片点击放大
-  toc = true               # 默认显示目录
 
 [menu]
   [[menu.main]]

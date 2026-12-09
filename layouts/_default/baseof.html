@@ -1,3 +1,4 @@
+{{ $math := .Params.math | default false }}
 <!DOCTYPE html>
 <html lang="{{ .Site.LanguageCode | default "en-us" }}">
 <head>
@@ -10,7 +11,7 @@
     {{ partial "style.html" . }}
     {{ partial "favicon.html" . }}
     {{ partial "seo_tags.html" . }}
-    {{ if .Site.Params.math }}
+    {{ if $math }}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
     {{ end }}
 </head>
@@ -22,6 +23,6 @@
     {{ partial "footer.html" . }}
     <script src="{{ "js/copy-code.js" | relURL }}" defer></script>
     <script src="{{ "js/custom-scrollbar.js" | relURL }}" defer></script>
-    {{ if .Site.Params.math }}{{ partial "math.html" . }}{{ end }}
+    {{ if $math }}{{ partial "math.html" . }}{{ end }}
 </body>
 </html>

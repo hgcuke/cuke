@@ -51,7 +51,10 @@
         </div>
     {{ end }}
     
-    {{ $tocEnabled := default .Site.Params.toc .Params.toc }}
+    {{ $tocEnabled := .Site.Params.toc | default false }}
+    {{ if isset .Params "toc" }}
+        {{ $tocEnabled = .Params.toc }}
+    {{ end }}
     {{ if $tocEnabled }} 
     <div class="toc">
     {{ partial "toc.html" . }}
