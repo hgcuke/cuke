@@ -2,12 +2,12 @@
     {{ if $.Page.Site.Params.imageZoom }}
     <input
         type="checkbox"
-        id="img-{{ substr (md5 .Destination) 0 8 }}"
+        id="img-{{ .Ordinal }}"
         class="image-zoom-toggle"
         aria-label="放大图片：{{ .Text }}"
     />
     <label
-        for="img-{{ substr (md5 .Destination) 0 8 }}"
+        for="img-{{ .Ordinal }}"
         class="image-zoom-label"
     >
         <img
@@ -18,7 +18,7 @@
         />
     </label>
     <label
-        for="img-{{ substr (md5 .Destination) 0 8 }}"
+        for="img-{{ .Ordinal }}"
         class="image-zoom-overlay"
     >
         <img
