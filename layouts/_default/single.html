@@ -1,24 +1,18 @@
 {{ define "main" }}
     {{ if not .Params.hide_title }}
         <h1>{{ .Title }}</h1>
-        {{ $terms := slice }}
-        {{ if eq .Type "gallery" }}
-            {{ with .GetTerms "gallery_tags" }}{{ $terms = . }}{{ end }}
-        {{ else if eq .Type "posts" }}
-            {{ with .GetTerms "post_tags" }}{{ $terms = . }}{{ end }}
-        {{ end }}
-        {{ if or .Date $terms }}
-            <div class="post-date">
-                {{ if .Date }}{{ .Date.Format "02 Jan 2006" }}{{ end }}
-                {{ with $terms }}
-                    {{ if $.Date }}| {{ end }}{{ range . }}<a href="{{ .Permalink }}">#{{ .LinkTitle }}</a> {{ end }}
-                {{ end }}
-            </div>
+        {{ if .Date }}
+            <div class="post-date">{{ .Date.Format "02 Jan 2006" }}</div>
         {{ end }}
     {{ end }}
     
+    {{ $terms := slice }}
+    {{ if eq .Type "gallery" }}
+        {{ with .GetTerms "gallery_tags" }}{{ $terms = . }}{{ end }}
+    {{ else if eq .Type "posts" }}
+        {{ with .GetTerms "post_tags" }}{{ $terms = . }}{{ end }}
+    {{ end }}
 
-    
     {{ if .Content }}
         <div class="content">
             {{ .Content }}
@@ -87,6 +81,12 @@
                 {{ end }}
             </div>
         </section>
+    {{ end }}
+
+    {{ with $terms }}
+    <div class="post-tags">
+        {{ range . }}<a href="{{ .Permalink }}">#{{ .LinkTitle }}</a>{{ end }}
+    </div>
     {{ end }}
 
     <button id="back-to-top" aria-label="返回顶部">

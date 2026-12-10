@@ -1,5 +1,3 @@
-# 主题默认配置（站点配置优先级更高，可按需覆盖）
-
 # 标签分类
 taxonomies.gallery_tag = "gallery_tags"
 taxonomies.post_tag = "post_tags"
@@ -16,5 +14,5 @@ taxonomies.post_tag = "post_tags"
 
 [params]
   favicon = "/favicon.png"
-  contact = "dzwlus@outlook.com"   # 页脚联系方式，可在站点配置中覆盖
+  contact = "your@email.com"   # 页脚联系方式
   imageZoom = true         # 图片点击放大
