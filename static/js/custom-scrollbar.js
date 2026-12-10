@@ -174,8 +174,12 @@
             window.scrollTo(0, this.startScroll + ratio * maxScroll);
         } else {
             var deltaX = clientPos - this.startPos;
-            var ratio = deltaX / this.track.clientWidth;
-            this.element.scrollLeft = this.startScroll + ratio * this.element.scrollWidth;
+            var thumbWidth = parseInt(this.thumb.style.width) || 30;
+            var maxThumbPos = this.track.clientWidth - thumbWidth;
+            if (maxThumbPos <= 0) return;
+            var ratio = deltaX / maxThumbPos;
+            var maxScroll = this.element.scrollWidth - this.element.clientWidth;
+            this.element.scrollLeft = this.startScroll + ratio * maxScroll;
         }
     };
 

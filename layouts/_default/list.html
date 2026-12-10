@@ -1,27 +1,41 @@
 {{ define "main" }}
+    {{ $showTags := false }}
+    {{ $taxonomy := "" }}
+    {{ if eq .Kind "term" }}
+        {{ $taxonomy = .Data.Plural }}
+    {{ else if eq .Kind "taxonomy" }}
+        {{ $taxonomy = .Data.Plural }}
+        {{ $showTags = true }}
+    {{ else if eq .Type "gallery" }}
+        {{ $taxonomy = "gallery_tags" }}
+        {{ $showTags = true }}
+    {{ else if eq .Type "posts" }}
+        {{ $taxonomy = "post_tags" }}
+        {{ $showTags = true }}
+    {{ end }}
+
     {{ if not .Params.hide_title }}
-        {{ if .Data.Singular }}
+        {{ if eq .Kind "term" }}
             <h1>标签 "{{ .Title }}"</h1>
-            <small>
-                {{ if eq .Data.Plural "gallery_tags" }}
-                    <a href="{{ "gallery" | relURL }}">返回影集列表</a>
-                {{ else if eq .Data.Plural "post_tags" }}
-                    <a href="{{ "posts" | relURL }}">返回文章列表</a>
-                {{ else }}
-                    <h1>{{ .Title }}</h1>
-                {{ end }}
-            </small>
+            {{ if eq .Data.Plural "gallery_tags" }}
+                <small><a href="{{ "gallery/" | relURL }}">返回影集列表</a></small>
+            {{ else if eq .Data.Plural "post_tags" }}
+                <small><a href="{{ "posts/" | relURL }}">返回文章列表</a></small>
+            {{ end }}
+        {{ else if eq .Kind "taxonomy" }}
+            <h1>{{ if eq .Data.Plural "gallery_tags" }}影集标签{{ else if eq .Data.Plural "post_tags" }}文章标签{{ else }}{{ .Title }}{{ end }}</h1>
         {{ else }}
             <h1>{{ .Title }}</h1>
         {{ end }}
     {{ end }}
+
     {{ if .Content }}
         <div class="content">
             {{ .Content }}
         </div>
     {{ end }}
-    
-    {{ if not .IsHome }}
+
+    {{ if and (not .IsHome) (ne .Kind "taxonomy") }}
         <ul class="post-list">
             {{ range .Pages }}
                 <li>
@@ -34,16 +48,10 @@
         </ul>
     {{ end }}
 
-    {{ if not .Data.Singular }}
+    {{ if $showTags }}
         <div class="tags-list">
-            {{ if eq .Type "gallery" }}
-                {{ range .Site.Taxonomies.gallery_tags }}
+            {{ range index .Site.Taxonomies $taxonomy }}
                 <a href="{{ .Page.Permalink }}">#{{ .Page.Title }}</a>
-                {{ end }}
-            {{ else if eq .Type "posts" }}
-                {{ range .Site.Taxonomies.post_tags }}
-                <a href="{{ .Page.Permalink }}">#{{ .Page.Title }}</a>
-                {{ end }}
             {{ end }}
         </div>
     {{ end }}

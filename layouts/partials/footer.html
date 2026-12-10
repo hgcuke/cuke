@@ -8,12 +8,14 @@
             {{ end }}
         </div>
         <span class="footer-separator">|</span>
+        {{ with .Site.Params.contact }}
         <div class="footer-contact">
-            <a href="mailto:dzwlus@outlook.com">CONTACT</a>
+            <a href="mailto:{{ . }}">CONTACT</a>
         </div>
         <span class="footer-separator">|</span>
+        {{ end }}
         <div class="footer-rss">
-            <a href="{{ .Site.BaseURL }}index.xml">RSS</a>
+            <a href="{{ "index.xml" | relURL }}">RSS</a>
         </div>
     </div>
 </footer>

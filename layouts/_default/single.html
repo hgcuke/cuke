@@ -1,45 +1,19 @@
 {{ define "main" }}
     {{ if not .Params.hide_title }}
         <h1>{{ .Title }}</h1>
-        {{ if .Date }}
+        {{ $terms := slice }}
+        {{ if eq .Type "gallery" }}
+            {{ with .GetTerms "gallery_tags" }}{{ $terms = . }}{{ end }}
+        {{ else if eq .Type "posts" }}
+            {{ with .GetTerms "post_tags" }}{{ $terms = . }}{{ end }}
+        {{ end }}
+        {{ if or .Date $terms }}
             <div class="post-date">
-                {{ .Date.Format "02 Jan 2006" }}
-                {{ if eq .Type "gallery" }}
-                    {{ with (.GetTerms "gallery_tags") }}
-                        | {{ range $index, $tag := . }}
-                            {{ if $index }} {{ end }}
-                            <a href="{{ $tag.Permalink }}">#{{ $tag.LinkTitle }}</a>
-                        {{ end }}
-                    {{ end }}
-                {{ else if eq .Type "posts" }}
-                    {{ with (.GetTerms "post_tags") }}
-                        | {{ range $index, $tag := . }}
-                            {{ if $index }} {{ end }}
-                            <a href="{{ $tag.Permalink }}">#{{ $tag.LinkTitle }}</a>
-                        {{ end }}
-                    {{ end }}
+                {{ if .Date }}{{ .Date.Format "02 Jan 2006" }}{{ end }}
+                {{ with $terms }}
+                    {{ if $.Date }}| {{ end }}{{ range . }}<a href="{{ .Permalink }}">#{{ .LinkTitle }}</a> {{ end }}
                 {{ end }}
             </div>
-        {{ else }}
-            {{ if eq .Type "gallery" }}
-                {{ with (.GetTerms "gallery_tags") }}
-                    <div class="post-date">
-                        {{ range $index, $tag := . }}
-                            {{ if $index }} {{ end }}
-                            <a href="{{ $tag.Permalink }}">#{{ $tag.LinkTitle }}</a>
-                        {{ end }}
-                    </div>
-                {{ end }}
-            {{ else if eq .Type "posts" }}
-                {{ with (.GetTerms "post_tags") }}
-                    <div class="post-date">
-                        {{ range $index, $tag := . }}
-                            {{ if $index }} {{ end }}
-                            <a href="{{ $tag.Permalink }}">#{{ $tag.LinkTitle }}</a>
-                        {{ end }}
-                    </div>
-                {{ end }}
-            {{ end }}
         {{ end }}
     {{ end }}
     
@@ -94,19 +68,19 @@
                             for="gallery-img-{{ $index }}"
                             class="image-zoom-label"
                         >
-                            <img width="{{ .width | default 800 }}" height="{{ .height | default 600 }}" src="{{ $fullImageUrl }}" alt="{{ .Title }}" class="zoomable-image" />
+                            <img loading="lazy" width="{{ .width | default 800 }}" height="{{ .height | default 600 }}" src="{{ $fullImageUrl }}" alt="{{ .Title }}" class="zoomable-image" />
                         </label>
                         <label
                             for="gallery-img-{{ $index }}"
                             class="image-zoom-overlay"
                         >
-                            <img src="{{ $fullImageUrl }}" alt="{{ .Title }}" class="zoomable-image" />
+                            <img loading="lazy" src="{{ $fullImageUrl }}" alt="{{ .Title }}" class="zoomable-image" />
                         </label>
                     </figure>
                     {{ else }}
                     <a class="gallery-item" href="{{ $fullImageUrl }}" title="{{ .Title }}">
                         <figure>
-                            <img width="{{ .width | default 800 }}" height="{{ .height | default 600 }}" src="{{ $fullImageUrl }}" alt="{{ .Title }}" />
+                            <img loading="lazy" width="{{ .width | default 800 }}" height="{{ .height | default 600 }}" src="{{ $fullImageUrl }}" alt="{{ .Title }}" />
                         </figure>
                     </a>
                     {{ end }}

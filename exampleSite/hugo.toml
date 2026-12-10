@@ -23,6 +23,7 @@ taxonomies.post_tag = "post_tags"
   favicon = "/favicon.png"
   description = "我在这里记录生活、分享见闻……"
   author = "DZW"
+  contact = "dzwlus@outlook.com"
   imageZoom = true         # 图片点击放大
 
 [menu]

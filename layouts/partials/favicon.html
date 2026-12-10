@@ -1,5 +1,5 @@
 {{ with .Site.Params.favicon }}
-    <link rel="icon" href="{{ . }}">
+    <link rel="icon" href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}">
 {{ else }}
-    <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+    <link rel="icon" href="{{ "favicon.png" | relURL }}">
 {{ end }}

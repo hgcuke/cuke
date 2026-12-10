@@ -41,7 +41,6 @@
     const OFFSET = 100;
 
     let currentActive = null;
-    let currentChain = [];
 
     function buildChainFromLink(link) {
         const chain = [];
@@ -78,7 +77,6 @@
         }
 
         currentActive = newLink || null;
-        currentChain = newChain;
     }
 
     tocNav.addEventListener('click', function (e) {

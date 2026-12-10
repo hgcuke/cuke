@@ -1,4 +1,4 @@
-<figure class="image-caption{{ if $.Page.Site.Params.imageZoom }} image-zoom-container{{ end }}">
+<span class="image-zoom-container">
     {{ if $.Page.Site.Params.imageZoom }}
     <input
         type="checkbox"
@@ -15,6 +15,7 @@
             alt="{{ .Text }}"
             {{ with .Title }} title="{{ . }}"{{ end }}
             class="zoomable-image"
+            loading="lazy"
         />
     </label>
     <label
@@ -26,9 +27,10 @@
             alt="{{ .Text }}"
             {{ with .Title }} title="{{ . }}"{{ end }}
             class="zoomable-image"
+            loading="lazy"
         />
     </label>
     {{ else }}
-    <img src="{{ .Destination }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} />
+    <img src="{{ .Destination }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" />
     {{ end }}
-</figure>
+</span>
