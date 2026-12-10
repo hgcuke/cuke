@@ -891,6 +891,7 @@ div.toc::-webkit-scrollbar {
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
+    opacity: 0.5;
 }
 
 .toc-nav:hover a {
@@ -921,6 +922,7 @@ div.toc::-webkit-scrollbar {
 .toc-nav a:hover {
     text-decoration: none;
     color: var(--text-color);
+    opacity: 1;
 }
 
 .toc-nav a.active::before,
@@ -930,6 +932,7 @@ div.toc::-webkit-scrollbar {
 
 .toc-nav a:focus-visible {
     color: var(--text-color);
+    opacity: 1;
 }
 
 @media (max-width: 1000px) {
