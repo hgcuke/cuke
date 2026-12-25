@@ -1,0 +1,2 @@
+{{- $version := site.Params.katexVersion | default "0.16.9" -}}
+{{- return printf "https://cdn.jsdelivr.net/npm/katex@%s/dist" $version -}}

@@ -7,10 +7,9 @@
     {{ end }}
     
     {{ $terms := slice }}
-    {{ if eq .Type "gallery" }}
-        {{ with .GetTerms "gallery_tags" }}{{ $terms = . }}{{ end }}
-    {{ else if eq .Type "posts" }}
-        {{ with .GetTerms "post_tags" }}{{ $terms = . }}{{ end }}
+    {{ $bySection := partialCached "taxonomy-by-section.html" . "taxonomy-by-section" }}
+    {{ with index $bySection .Type }}
+        {{ with $.GetTerms .taxonomy }}{{ $terms = . }}{{ end }}
     {{ end }}
 
     {{ if .Content }}

@@ -1,0 +1,8 @@
+{{- /* 由 [params.taxonomies] 派生 section -> 分类配置 的映射，供模板按 .Type 查找 */ -}}
+{{- $bySection := dict -}}
+{{- range $name, $cfg := site.Params.taxonomies -}}
+  {{- if $cfg.section -}}
+    {{- $bySection = merge $bySection (dict $cfg.section (merge $cfg (dict "taxonomy" $name))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $bySection -}}

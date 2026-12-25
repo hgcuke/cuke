@@ -1,4 +1,6 @@
 {{ $math := .Params.math | default false }}
+{{ $katexBase := partial "katex-url.html" . }}
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
 <!DOCTYPE html>
 <html lang="{{ .Site.LanguageCode | default "en-us" }}">
 <head>
@@ -8,11 +10,11 @@
     {{ template "_internal/opengraph.html" . }}
     {{ template "_internal/twitter_cards.html" . }}
     {{ template "_internal/schema.html" . }}
-    {{ partial "style.html" . }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
     {{ partial "favicon.html" . }}
     {{ partial "seo_tags.html" . }}
     {{ if $math }}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ $katexBase }}/katex.min.css" crossorigin="anonymous">
     {{ end }}
 </head>
 <body>
@@ -21,8 +23,8 @@
         {{ block "main" . }}{{ end }}
     </main>
     {{ partial "footer.html" . }}
-    <script src="{{ "js/copy-code.js" | relURL }}" defer></script>
-    <script src="{{ "js/custom-scrollbar.js" | relURL }}" defer></script>
+    {{ $js := slice (resources.Get "js/copy-code.js") (resources.Get "js/custom-scrollbar.js") | resources.Concat "js/main.js" | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
     {{ if $math }}{{ partial "math.html" . }}{{ end }}
 </body>
 </html>

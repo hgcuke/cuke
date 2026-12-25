@@ -14,6 +14,15 @@
   contact = "you@example.com"  # 页脚 CONTACT 邮箱；设为 "" 可隐藏
   imageZoom = true             # 正文和影集图片点击放大
   toc = false                  # 全站默认开启目录，可用文章 front matter 的 toc 覆盖
+  katexVersion = "0.16.9"      # KaTeX CDN 版本
+
+# section 与分类的对应关系（键为站点 taxonomies 的 plural 名）
+[params.taxonomies.gallery_tags]
+  section = "gallery"
+  label = "影集"
+[params.taxonomies.post_tags]
+  section = "posts"
+  label = "文章"
 ```
 
 数学公式按页面开启：文章 front matter 写 `math = true`，只有该页面会加载 KaTeX。

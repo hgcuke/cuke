@@ -1,10 +1,7 @@
-<style>
-    @media (prefers-color-scheme: dark) {
-        .katex { color: #e0e0e0; }
-    }
-</style>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+{{- /* KaTeX 资源统一通过此 partial 拼接 URL，版本由 params.katexVersion 控制 */ -}}
+{{- $katexBase := partial "katex-url.html" . -}}
+<script src="{{ $katexBase }}/katex.min.js" crossorigin="anonymous"></script>
+<script src="{{ $katexBase }}/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         renderMathInElement(document.body, {

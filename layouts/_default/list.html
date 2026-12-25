@@ -1,29 +1,35 @@
 {{ define "main" }}
+    {{ $taxonomies := site.Params.taxonomies }}
+    {{ $bySection := partialCached "taxonomy-by-section.html" . "taxonomy-by-section" }}
     {{ $showTags := false }}
     {{ $taxonomy := "" }}
+    {{ $taxLabel := "" }}
+    {{ $backLink := "" }}
+
     {{ if eq .Kind "term" }}
         {{ $taxonomy = .Data.Plural }}
+        {{ with index $taxonomies .Data.Plural }}
+            {{ $taxLabel = .label }}
+            {{ $backLink = printf "%s/" .section | relURL }}
+        {{ end }}
     {{ else if eq .Kind "taxonomy" }}
         {{ $taxonomy = .Data.Plural }}
         {{ $showTags = true }}
-    {{ else if eq .Type "gallery" }}
-        {{ $taxonomy = "gallery_tags" }}
-        {{ $showTags = true }}
-    {{ else if eq .Type "posts" }}
-        {{ $taxonomy = "post_tags" }}
+        {{ with index $taxonomies .Data.Plural }}{{ $taxLabel = printf "%s标签" .label }}{{ end }}
+    {{ else if index $bySection .Type }}
+        {{ $cfg := index $bySection .Type }}
+        {{ $taxonomy = $cfg.taxonomy }}
         {{ $showTags = true }}
     {{ end }}
 
     {{ if not .Params.hide_title }}
         {{ if eq .Kind "term" }}
             <h1>标签 "{{ .Title }}"</h1>
-            {{ if eq .Data.Plural "gallery_tags" }}
-                <small><a href="{{ "gallery/" | relURL }}">返回影集列表</a></small>
-            {{ else if eq .Data.Plural "post_tags" }}
-                <small><a href="{{ "posts/" | relURL }}">返回文章列表</a></small>
+            {{ if $backLink }}
+                <small><a href="{{ $backLink }}">返回{{ $taxLabel }}列表</a></small>
             {{ end }}
         {{ else if eq .Kind "taxonomy" }}
-            <h1>{{ if eq .Data.Plural "gallery_tags" }}影集标签{{ else if eq .Data.Plural "post_tags" }}文章标签{{ else }}{{ .Title }}{{ end }}</h1>
+            <h1>{{ $taxLabel | default .Title }}</h1>
         {{ else }}
             <h1>{{ .Title }}</h1>
         {{ end }}
