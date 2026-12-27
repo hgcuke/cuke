@@ -13,6 +13,8 @@
     }
     
     :root {
+        --font-primary: Verdana, sans-serif;
+        --font-secondary: monospace;
         --background-color: #ffffff;
         --text-color: #333333;
         --secondary-color: #666666;
@@ -37,7 +39,7 @@
     }
     
     body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-family: var(--font-primary);
         line-height: 1.6;
         color: var(--text-color);
         background-color: var(--background-color);
@@ -176,7 +178,7 @@
     }
     
     .content code:not(pre code) {
-        font-family: "Courier New", Courier, monospace;
+        font-family: var(--font-secondary);
         background-color: rgb(230, 230, 230);
         border-radius: 5px;
         padding: 0px 2px;
@@ -196,7 +198,7 @@
         overflow-x: auto;
         margin: 0.5em 0;
         line-height: 1.5;
-        font-family: Menlo, Monaco, Consolas, "Andale Mono", "Ubuntu Mono", "Courier New", monospace;
+        font-family: var(--font-secondary);
         font-size: 13px;
         -ms-overflow-style: none;
         position: relative;
@@ -634,6 +636,7 @@
     }
 
     .post-date {
+        font-family: var(--font-secondary);
         color: var(--secondary-color);
         font-size: 0.9rem;
     }

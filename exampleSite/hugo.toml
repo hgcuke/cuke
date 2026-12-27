@@ -5,26 +5,25 @@ title = "DZW'S BLOG"
 theme = "cuke"
 copyright = "© 2026 DZW"
 
-# 标签分类
 taxonomies.gallery_tag = "gallery_tags"
 taxonomies.post_tag = "post_tags"
 
 [markup]
   [markup.goldmark.renderer]
-    unsafe = true          # 允许正文内嵌 HTML
+    unsafe = true
 
   [markup.highlight]
-    noClasses = false      # 用 CSS 类高亮，配色由主题决定
+    noClasses = false
 
   [markup.tableOfContents]
-    endLevel = 4           # 目录最大层级
+    endLevel = 4
 
 [params]
   favicon = "/favicon.png"
   description = "我在这里记录生活、分享见闻……"
   author = "DZW"
   contact = "dzwlus@outlook.com"
-  imageZoom = true         # 图片点击放大
+  imageZoom = true
 
 [menu]
   [[menu.main]]

@@ -1,4 +1,3 @@
-{{- /* KaTeX 资源统一通过此 partial 拼接 URL，版本由 params.katexVersion 控制 */ -}}
 {{- $katexBase := partial "katex-url.html" . -}}
 <script src="{{ $katexBase }}/katex.min.js" crossorigin="anonymous"></script>
 <script src="{{ $katexBase }}/contrib/auto-render.min.js" crossorigin="anonymous"></script>

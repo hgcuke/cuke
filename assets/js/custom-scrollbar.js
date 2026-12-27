@@ -119,7 +119,6 @@
             try {
                 self.thumb.setPointerCapture(e.pointerId);
             } catch (err) {
-                // 指针已失效时忽略，后续 move 事件不会走拖动逻辑
             }
         });
 

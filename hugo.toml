@@ -1,25 +1,23 @@
-# 标签分类
 taxonomies.gallery_tag = "gallery_tags"
 taxonomies.post_tag = "post_tags"
 
 [markup]
   [markup.goldmark.renderer]
-    unsafe = true          # 允许正文内嵌 HTML
+    unsafe = true
 
   [markup.highlight]
-    noClasses = false      # 用 CSS 类高亮，配色由主题决定
+    noClasses = false
 
   [markup.tableOfContents]
-    endLevel = 4           # 目录最大层级
+    endLevel = 4
 
 [params]
   favicon = "/favicon.png"
-  contact = "your@email.com"   # 页脚联系方式
-  imageZoom = true         # 图片点击放大
-  toc = false              # 全站默认开启目录，可用文章 front matter 的 toc 覆盖
-  katexVersion = "0.16.9"  # KaTeX 版本（CDN）
+  contact = "your@email.com"
+  imageZoom = true
+  toc = false
+  katexVersion = "0.16.9"
 
-# section <-> 分类的对应关系（键为站点 taxonomies 配置里的 plural 名）
 [params.taxonomies]
   [params.taxonomies.gallery_tags]
     section = "gallery"
