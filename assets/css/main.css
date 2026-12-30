@@ -685,11 +685,6 @@
         margin-bottom: 10px;
         vertical-align: top;
         font-size: 16px;
-        transition: transform 0.2s ease,
-                    box-shadow 0.2s ease,
-                    z-index 0s linear 0.2s;
-        transform: scale(1);
-        will-change: transform;
         -webkit-tap-highlight-color: transparent;
         tap-highlight-color: transparent;
         position: relative;
@@ -698,8 +693,17 @@
         outline: none;
     }
 
+    #gallery .gallery-item > .image-zoom-label,
+    #gallery .gallery-item > figure {
+        transform: scale(1);
+        transition: transform 0.2s ease,
+                    box-shadow 0.2s ease;
+        will-change: transform;
+    }
+
     @media (hover: none) {
-        .gallery-item {
+        #gallery .gallery-item > .image-zoom-label,
+        #gallery .gallery-item > figure {
             transition: none;
         }
     }
@@ -717,16 +721,18 @@
     }
 
     .gallery-item:hover {
+        z-index: 10;
+    }
+
+    #gallery .gallery-item:hover > .image-zoom-label,
+    #gallery .gallery-item:hover > figure {
         transform: scale(1.05);
         box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-        z-index: 10;
-        transition: transform 0.2s ease,
-                    box-shadow 0.2s ease,
-                    z-index 0s linear 0s;
     }
 
     @media (prefers-color-scheme: dark) {
-        .gallery-item:hover {
+        #gallery .gallery-item:hover > .image-zoom-label,
+        #gallery .gallery-item:hover > figure {
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
         }
     }
@@ -735,21 +741,11 @@
         display: inline-block;
         width: 100%;
     }
-    
+
     #gallery .image-zoom-container:has(.image-zoom-toggle:checked) {
         position: static;
-        transform: none !important;
-        will-change: auto !important;
-        box-shadow: none !important;
-        transition: none !important;
     }
-    
-    #gallery .image-zoom-container:has(.image-zoom-toggle:checked) .image-zoom-label {
-        transform: none !important;
-        box-shadow: none !important;
-        transition: none !important;
-    }
-    
+
     #gallery .image-zoom-label img {
         width: 100%;
         height: auto;
@@ -821,9 +817,13 @@
         }
 
         .gallery-item:hover {
+            z-index: 1;
+        }
+
+        #gallery .gallery-item:hover > .image-zoom-label,
+        #gallery .gallery-item:hover > figure {
             transform: none;
             box-shadow: none;
-            z-index: 1;
         }
 
         .footer-content {
