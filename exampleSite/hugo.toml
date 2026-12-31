@@ -1,5 +1,6 @@
 baseURL = "https://ziwen.cc/"
-languageCode = "zh-cn"
+locale = "zh-CN"
+defaultContentLanguage = "zh-cn"
 hasCJKLanguage = true
 title = "DZW'S BLOG"
 theme = "cuke"

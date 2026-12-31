@@ -43,7 +43,7 @@
     <link>{{ .Permalink }}</link>
     <description>{{ .Site.Params.description | default (printf "Recent content from %s" .Site.Title) | transform.XMLEscape | safeHTML }}</description>
     <generator>Hugo</generator>
-    <language>{{ site.Language.LanguageCode }}</language>{{ with $authorEmail }}
+    <language>{{ site.Language.Locale }}</language>{{ with $authorEmail }}
     <managingEditor>{{.}}{{ with $authorName }} ({{ . }}){{ end }}</managingEditor>{{ end }}{{ with $authorEmail }}
     <webMaster>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</webMaster>{{ end }}{{ with .Site.Copyright }}
     <copyright>{{ . }}</copyright>{{ end }}{{ with $pages.ByLastmod.Reverse }}{{ with index . 0 }}
